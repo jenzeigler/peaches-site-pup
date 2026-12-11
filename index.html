@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peaches the site pup</title>
+<meta name="claude:search" content="A playful prototype of a pixel art pet dog that wanders along the bottom of a website. Visitors tap a button to toss him a treat, and he runs over, eats it, and shows hearts while a treat counter goes up. He naps when the page is quiet, hops when clicked, and can be put to bed. Like a desktop pet or Tamagotchi for a personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ef,#181c23);--ink:light-dark(#1f232a,#eef0f3);--soft:light-dark(#5b6370,#aab2bd);--slate:light-dark(#6f7986,#8c96a3);--card:light-dark(#ffffff,#222832);--red:#d33a3f;--floor:light-dark(#e6ddd0,#2a303a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:140px}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+button{font:700 16px Nunito,sans-serif;min-height:44px;border-radius:999px;cursor:pointer;padding:0 22px}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--slate);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:16px;flex-wrap:wrap}
+header b{font-family:Fredoka,sans-serif;font-size:22px}
+header nav{display:flex;gap:18px;font-size:15px;opacity:.9}
+.tag{font-size:13px;color:var(--soft);margin:10px 0 0}
+</style>
+<header><div class="wrap"><b>therealjenz</b><nav><span>Home</span><span>Projects</span><span>About</span></nav></div></header>
+<div class="wrap"><p class="tag">Sample site header, just to show Peaches on a page.</p></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:28px 36px}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero p{color:var(--soft);max-width:34em;margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+#treat{background:var(--red);color:#fff;border:0;font-size:18px;min-height:52px;padding:0 28px}
+#treat:disabled{opacity:.55;cursor:wait}
+#bed{background:transparent;color:var(--ink);border:2px solid var(--slate)}
+.tally{background:var(--card);border-radius:24px;padding:26px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.tally canvas{width:180px;image-rendering:pixelated}
+.tally strong{display:block;font-family:Fredoka,sans-serif;font-size:64px;line-height:1;color:var(--red);margin-top:6px}
+.tally span{color:var(--soft);font-size:15px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="wrap hero">
+  <div>
+    <h1>Give Peaches a treat</h1>
+    <p>Peaches is a 90 pound blue pit bull who lives at the bottom of this page. Toss him a snack and watch him trot over for it. Tap him for a hop, and if things get quiet he'll curl up for a nap.</p>
+    <div class="btns">
+      <button id="treat" type="button">Toss a treat</button>
+      <button id="bed" type="button">Put Peaches to bed</button>
+    </div>
+  </div>
+  <div class="tally">
+    <canvas id="portrait" width="30" height="18" aria-hidden="true"></canvas>
+    <strong id="count">0</strong>
+    <span id="countLabel">treats from you so far</span>
+  </div>
+</section>
+
+<style>
+.does{padding-block:8px 40px}
+.does h2{font-size:30px;margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.list li{background:var(--card);border-radius:18px;padding:16px 18px;border-left:6px solid var(--slate)}
+.list b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:500}
+.list span{color:var(--soft);font-size:15px}
+.next{background:var(--slate);color:#fff;border-radius:24px;padding:24px;margin-top:28px}
+.next h2{font-size:24px;margin-bottom:8px}
+.next p{margin:0;max-width:60ch}
+</style>
+<section class="wrap does">
+  <h2>What Peaches does</h2>
+  <ul class="list">
+    <li><b>Fetches treats</b><span>Runs to wherever the treat lands, chomps it, and shows hearts.</span></li>
+    <li><b>Wanders</b><span>Trots back and forth along the bottom of the page, with breaks to look around.</span></li>
+    <li><b>Hops when tapped</b><span>Click or tap him for a happy hop, then he turns to look at you.</span></li>
+    <li><b>Head tilts</b><span>Every so often he stops, looks right at you, and tilts his head. He does it when a treat appears too.</span></li>
+    <li><b>Naps</b><span>After 15 quiet seconds he lies down and snores. A treat or a tap wakes him.</span></li>
+    <li><b>Goes to bed</b><span>Visitors can hide him, and the page remembers their choice.</span></li>
+    <li><b>Stays calm</b><span>With reduced motion turned on, he stays put and skips the running.</span></li>
+  </ul>
+  <div class="next">
+    <h2>Plugin version next</h2>
+    <p>This prototype counts treats per visitor in the browser. The WordPress plugin version can add a shared total for everyone, a settings page, and Luna as a second pup.</p>
+  </div>
+</section>
+
+<style>
+#floor{position:fixed;left:0;right:0;bottom:0;height:22px;background:var(--floor);z-index:5}
+#pet{position:fixed;bottom:18px;left:0;z-index:6;cursor:pointer;touch-action:manipulation;background:none;border:0;padding:0;min-height:0;border-radius:0}
+#pet canvas{display:block;image-rendering:pixelated;width:180px;height:110px}
+#head{position:absolute;left:0;top:0;transform-origin:50% 62%;transition:transform .25s}
+#pet.flip #dog{transform:scaleX(-1)}
+#pet.hide{display:none}
+.fx{position:fixed;z-index:7;pointer-events:none;image-rendering:pixelated}
+.float{animation:up 1.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.bubble{position:fixed;z-index:8;background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;padding:6px 12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none;white-space:nowrap}
+.zzz{position:fixed;z-index:7;font:600 18px Fredoka,sans-serif;color:var(--slate);pointer-events:none;animation:up 2s ease-out forwards}
+@media(max-width:600px){#pet canvas{width:144px;height:88px}}
+</style>
+<div id="floor"></div>
+<button id="pet" type="button" aria-label="Peaches the dog. Tap him for a hop."><canvas id="dog" width="36" height="22"></canvas><canvas id="head" width="36" height="22"></canvas></button>
+
+<script>
+{
+const P={k:'#2a2e35',g:'#6f7986',h:'#8c96a3',d:'#525a66',w:'#f4f1ec',n:'#18181c',e:'#d39a45',r:'#d33a3f',p:'#ee8fa0',b:'#e9c98f',c:'#d98c9a'};
+const F={"stand": ["....................................", "..........................kkkkk.....", "........................kkhhhhhk....", ".......................kdddkgggggk..", ".......................kddkgggkwggk.", ".k.....................kdkggggeghhhk", ".k......................kgggggccggnn", "..k....................kggggggggggk.", "...k..kkkkkkkkkkkkkkkkkkggggggkkkk..", "....kkhhhhhhhhhhhhhhhrrggggggk......", "....kggggggggggggggggrrgggkkk.......", "....kggggggggggggggggggwwwk.........", "....kggggggggggggggggggwwwk.........", "....kddggggggggggggggggwwk..........", ".....kggggkddddddddgggggk...........", ".....kggk.kkkkkkkkkkkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", "....kkkkkkkkkk....kkkkkk............", "...................................."], "walk": ["....................................", "..........................kkkkk.....", "........................kkhhhhhk....", ".......................kdddkgggggk..", ".......................kddkgggkwggk.", ".......................kdkggggeghhhk", "........................kgggggccggnn", ".......................kggggggggggk.", "......kkkkkkkkkkkkkkkkkkggggggkkkk..", "....kkhhhhhhhhhhhhhhhrrggggggk......", "...kkggggggggggggggggrrgggkkk.......", "..k.kggggggggggggggggggwwwk.........", "..k.kggggggggggggggggggwwwk.........", ".k..kddggggggggggggggggwwk..........", ".....kggggkddddddddgggggk...........", "......kggkdkkkkkkkkkggkk............", ".....kggkkddk.......kggk............", ".....kggk.kddk.....kkggk............", "....kggk..kddk.....kdkggk...........", "....kggk...kddk...kddkggk...........", "..kkkkk...kkkkk..kkkkkkkkk..........", "...................................."], "wag": ["....................................", "..........................kkkkk.....", "........................kkhhhhhk....", ".......................kdddkgggggk..", ".......................kddkgggkwggk.", ".......................kdkggggeghhhk", "........................kgggggccggnn", ".......................kggggggggggk.", "......kkkkkkkkkkkkkkkkkkggggggkkkk..", "....kkhhhhhhhhhhhhhhhrrggggggk......", "...kkggggggggggggggggrrgggkkk.......", "..k.kggggggggggggggggggwwwk.........", "..k.kggggggggggggggggggwwwk.........", ".k..kddggggggggggggggggwwk..........", ".....kggggkddddddddgggggk...........", ".....kggk.kkkkkkkkkkkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", "....kkkkkkkkkk....kkkkkk............", "...................................."], "happy": ["....................................", "..........................kkkkk.....", "........................kkhhhhhk....", ".......................kdddkgggggk..", ".......................kddkgggkwggk.", ".k.....................kdkggggeghhhk", ".k......................kgggggccggnn", "..k....................kggggggggggk.", "...k..kkkkkkkkkkkkkkkkkkggggggkkkk..", "....kkhhhhhhhhhhhhhhhrrggggggkpp....", "....kggggggggggggggggrrgggkkk.kk....", "....kggggggggggggggggggwwwk.........", "....kggggggggggggggggggwwwk.........", "....kddggggggggggggggggwwk..........", ".....kggggkddddddddgggggk...........", ".....kggk.kkkkkkkkkkkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", "....kkkkkkkkkk....kkkkkk............", "...................................."], "blink": ["....................................", "..........................kkkkk.....", "........................kkhhhhhk....", ".......................kdddkgggggk..", ".......................kddkgggkkggk.", ".......................kdkgggggghhhk", "........................kgggggccggnn", ".......................kggggggggggk.", "......kkkkkkkkkkkkkkkkkkggggggkkkk..", "....kkhhhhhhhhhhhhhhhrrggggggk......", "...kkggggggggggggggggrrgggkkk.......", "..k.kggggggggggggggggggwwwk.........", "..k.kggggggggggggggggggwwwk.........", ".k..kddggggggggggggggggwwk..........", ".....kggggkddddddddgggggk...........", ".....kggk.kkkkkkkkkkkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", ".....kggk.kddk.....kkggk............", "....kkkkkkkkkk....kkkkkk............", "...................................."], "sleep": ["....................................", "....................................", "....................................", "....................................", "....................................", "....................................", "....................................", "..........................kkkkk.....", "........................kkhhhhhk....", ".......................kdddkgggggk..", ".......................kddkgggkkggk.", ".......................kdkgggggghhhk", "........................kgggggccggnn", ".......................kggggggggggk.", "......kkkkkkkkkkkkkkkkkkggggggkkkk..", "....kkhhhhhhhhhhhhhhhrrggggggk......", "...kkggggggggggggggggrrgggkkk.......", "..k.kggggggggggggggggggwwwk.........", "..k.kggggggggggggggggggwwwk.........", ".k..kddggggggggggggggggwwk..........", "....kdddddddddddddddddddkddddddk....", "....kkkkkkkkkkkkkkkkkkkkkkkkkkkkk..."]};
+const HALF=["..........kkkkk","........kkhhhhh",".....kkkkhhhhhh","....kdddkgggggg","....kdddkgggggg","....kdddkgkwggg","....kddkggekggg","....kddkgcchhhh",".....kkkgghhhnn","......kggghhhhk",".......kkgghkhh","........kkrrrrr","......kgggggggw",".....kggggggwww",".....kgggggggww",".....kgggkgggkg","....kgggkkhhhkk","....kkkkk.kkkkk"];
+const FRONT=HALF.map(r=>r+[...r].reverse().join(''));
+const PAD=Array(4).fill('').concat(FRONT.map(r=>'...'+r));
+const FHEAD=PAD.map((r,i)=>i<15?r:''),FBODY=PAD.map((r,i)=>i<15?'':r);
+const BONE=[".kk....kk.","kbbkkkkbbk",".kbbbbbbk.","kbbkkkkbbk",".kk....kk."];
+const HEART=[".kk.kk.","krrkrrk","krrrrrk",".krrrk.","..krk..","...k..."];
+function paint(cv,rows){const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);rows.forEach((r,y)=>[...r].forEach((c,i)=>{if(P[c]){x.fillStyle=P[c];x.fillRect(i,y,1,1)}}))}
+function sprite(rows,scale){const c=document.createElement('canvas');c.width=rows[0].length;c.height=rows.length;c.style.width=c.width*scale+'px';c.className='fx';paint(c,rows);return c}
+
+const pet=document.getElementById('pet'),cv=document.getElementById('dog'),countEl=document.getElementById('count'),label=document.getElementById('countLabel');
+const treatBtn=document.getElementById('treat'),bedBtn=document.getElementById('bed');
+paint(document.getElementById('portrait'),FRONT);
+const hv=document.getElementById('head');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let count=+store.get('peaches-treats')||0;
+function showCount(){countEl.textContent=count;label.textContent=count==1?'treat from you so far':'treats from you so far'}
+showCount();
+
+let x=40,dir=1,state='idle',target=null,until=0,frameT=0,frame='stand',treat=null,last=performance.now(),active=performance.now(),hopY=0,zT=0;
+const W=()=>pet.offsetWidth||150;
+const maxX=()=>Math.max(0,innerWidth-W()-8);
+const mouthX=()=>dir>0?x+W()*0.95:x+W()*0.05;
+function setFrame(f){if(f!==frame){frame=f;if(f=='front'){paint(cv,FBODY);paint(hv,FHEAD)}else{paint(cv,F[f]);hv.getContext('2d').clearRect(0,0,36,22);hv.style.transform=''}}}
+let tilt=0,tiltT=0,after=null;
+function look(ms,then){state='look';until=performance.now()+ms;after=then||null;pet.classList.remove('flip');tiltT=0}
+function face(d){dir=d;pet.classList.toggle('flip',d<0&&state!='look')}
+const lines=['Thank you!!','Best visitor ever','More please?','Peaches approves','Yum yum yum','You are my favorite'];
+function say(t){const b=document.createElement('div');b.className='bubble';b.textContent=t;document.body.appendChild(b);const r=pet.getBoundingClientRect();b.style.left=Math.min(innerWidth-b.offsetWidth-8,Math.max(8,r.left+r.width/2-b.offsetWidth/2))+'px';b.style.top=(r.top-40)+'px';setTimeout(()=>b.remove(),1800)}
+function hearts(n){const r=pet.getBoundingClientRect();for(let i=0;i<n;i++)setTimeout(()=>{const h=sprite(HEART,4);h.classList.add('float');h.style.left=(r.left+r.width*(0.3+Math.random()*0.5))+'px';h.style.top=(r.top+10)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1300)},i*180)}
+function wakeUp(){if(state=='sleep'){state='idle';until=performance.now()+800}}
+function go(s,ms){state=s;until=performance.now()+ms}
+
+function toss(){
+  if(treat||pet.classList.contains('hide'))return;
+  treatBtn.disabled=true;wakeUp();active=performance.now();
+  const s=innerWidth<600?3:4,b=sprite(BONE,s);document.body.appendChild(b);
+  let tx=Math.max(20,Math.min(innerWidth-60,Math.random()*innerWidth));
+  if(Math.abs(tx-mouthX())<60)tx=Math.min(innerWidth-60,tx+160);
+  const ground=innerHeight-18-BONE.length*s;
+  b.style.left=tx+'px';
+  treat={el:b,x:tx+b.offsetWidth/2,landed:calm};
+  if(calm){b.style.top=ground+'px'}
+  else{let y=-30;b.style.top=y+'px';const fall=()=>{y+=Math.max(6,(ground-y)*0.12);if(y>=ground){y=ground;treat&&(treat.landed=true)}b.style.top=y+'px';if(y<ground)requestAnimationFrame(fall)};requestAnimationFrame(fall)}
+  say(state=='sleep'?'Is that a treat?!':'Ooh!');
+  look(calm?300:900,'fetch');tilt=dir>0?12:-12;tiltT=performance.now()+1e4;hv.style.transform=`rotate(${tilt}deg)`;
+}
+function eat(){
+  go('eat',1100);
+  setTimeout(()=>{if(treat){treat.el.remove();treat=null}count++;store.set('peaches-treats',count);showCount();hearts(4);say(lines[Math.floor(Math.random()*lines.length)]);setTimeout(()=>{treatBtn.disabled=false},500)},700);
+}
+treatBtn.addEventListener('click',toss);
+pet.addEventListener('click',()=>{active=performance.now();if(state=='sleep'){state='idle';until=performance.now()+600;say('Huh? I was napping');return}if(state=='fetch'||state=='eat')return;go('hop',600);after='lookAfterHop';hearts(2);say(['Hi friend!','Boop!','Woof!','Pets please'][Math.floor(Math.random()*4)])});
+let hidden=store.get('peaches-bed')=='1';
+function bed(h){hidden=h;pet.classList.toggle('hide',h);bedBtn.textContent=h?'Wake Peaches up':'Put Peaches to bed';treatBtn.disabled=h;store.set('peaches-bed',h?'1':'0')}
+bed(hidden);
+bedBtn.addEventListener('click',()=>bed(!hidden));
+['pointermove','scroll','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{active=performance.now()},{passive:true}));
+
+function tick(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(hidden){requestAnimationFrame(tick);return}
+  x=Math.min(x,maxX());
+  if(state=='fetch'&&treat){
+    if(calm){if(treat.landed){x=Math.max(0,Math.min(maxX(),treat.x-(dir>0?W()*0.95:W()*0.05)));eat()}}
+    else{const d=treat.x-mouthX();face(d>0?1:-1);if(treat.landed&&Math.abs(d)<10)eat();else{x+=Math.sign(d)*Math.min(Math.abs(d),170*dt);if(now-frameT>110){frameT=now;setFrame(frame=='walk'?'stand':'walk')}}}
+  }else if(state=='eat'){if(now-frameT>160){frameT=now;setFrame(frame=='happy'?'stand':'happy')}if(now>until)go('idle',1500)}
+  else if(state=='hop'){const t=1-(until-now)/600;hopY=Math.sin(Math.max(0,Math.min(1,t))*Math.PI)*26;setFrame('happy');if(now>until){hopY=0;if(after=='lookAfterHop')look(2600);else go('idle',1200)}}
+  else if(state=='look'){setFrame('front');if(now>tiltT){tiltT=now+700+Math.random()*900;tilt=[0,0,-14,14][Math.floor(Math.random()*4)];hv.style.transform=`rotate(${tilt}deg)`}if(state=='look'&&now-active>15000&&!after){go('sleep',0)}if(now>until){const n=after;after=null;tilt=0;pet.classList.toggle('flip',dir<0);if(n=='fetch'&&treat)state='fetch';else go('idle',800)}}
+  else if(state=='sleep'){setFrame('sleep');if(now-zT>1600){zT=now;const z=document.createElement('div');z.className='zzz';z.textContent='z z';const r=pet.getBoundingClientRect();z.style.left=(dir>0?r.right-40:r.left+10)+'px';z.style.top=(r.top+20)+'px';document.body.appendChild(z);setTimeout(()=>z.remove(),2100)}}
+  else if(state=='walk'){const d=target-x;if(Math.abs(d)<2){go('idle',1500+Math.random()*2500)}else{face(d>0?1:-1);x+=Math.sign(d)*Math.min(Math.abs(d),45*dt);if(now-frameT>200){frameT=now;setFrame(frame=='walk'?'stand':'walk')}}}
+  else{ // idle
+    if(now-frameT>(frame=='blink'?150:450)){frameT=now;setFrame(Math.random()<0.12?'blink':frame=='wag'?'stand':'wag')}
+    if(now-active>15000)state='sleep';
+    else if(now>until){if(calm||Math.random()<0.35)look(2500+Math.random()*2000);else{target=Math.random()*maxX();state='walk'}}
+  }
+  pet.style.transform=`translate(${x}px,${-hopY}px)`;
+  requestAnimationFrame(tick);
+}
+paint(cv,F.stand);
+addEventListener('resize',()=>{x=Math.min(x,maxX())});
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
